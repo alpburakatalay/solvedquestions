@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f8">
+<title>Studylog — Practice</title>
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--ink:#202632;--muted:#77808d;--line:#e7e9ee;--navy:#24364b;--green:#25845e;--green-bg:#eaf6ef;--shadow:0 2px 10px rgba(24,35,52,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}.shell{max-width:1160px;margin:auto;padding:26px 28px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.08em;font-size:14px}.mark{width:34px;height:34px;border-radius:9px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:800;font-size:15px}
+.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.demo{border:1px solid #e4d7b6;background:#fff9e9;color:#85651e;border-radius:20px;padding:5px 10px;font-weight:650;letter-spacing:.02em}
+h1{font-size:25px;letter-spacing:-.035em;margin:28px 0 4px;font-weight:700}.sub{color:var(--muted);margin:0 0 23px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:19px 20px;box-shadow:var(--shadow)}
+.metric-label{font-size:11px;letter-spacing:.09em;font-weight:700;color:var(--muted);text-transform:uppercase}.big{font-size:36px;font-weight:750;letter-spacing:-.055em;margin:8px 0 0;line-height:1.1}.metric-foot{font-size:12px;color:var(--muted);margin-top:8px}.metric-foot strong{color:var(--green);font-weight:650}
+.total-card{background:var(--navy);color:#fff;border-color:var(--navy)}.total-card .metric-label,.total-card .metric-foot{color:#c3ceda}.total-card .big{font-size:43px}.total-card .metric-foot strong{color:#a9e4c4}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 13px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.02em}.section-head span{font-size:12px;color:var(--muted)}
+.activity{display:grid;grid-template-columns:1.35fr .9fr;gap:14px}.chart-card{min-height:210px}.bars{height:112px;display:flex;align-items:end;gap:8px;margin-top:20px;padding:0 3px}.bar{flex:1;min-width:8px;background:#dce5ed;border-radius:4px 4px 0 0}.bar:nth-child(3n){background:#9eb4c7}.bar:nth-child(4n){background:#6f8ca8}.days{display:flex;justify-content:space-between;color:#929aa5;font-size:10px;margin-top:8px}
+.note{display:flex;gap:11px;align-items:flex-start}.note-icon{width:31px;height:31px;flex:none;border-radius:8px;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-weight:800}.note p{margin:0;color:var(--muted);font-size:12px}.note strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{flex:1;min-width:180px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;outline:none}.search:focus{border-color:#9aabba;box-shadow:0 0 0 3px #dfe8ef}.filter{border:1px solid var(--line);background:#fff;color:#46505d;border-radius:8px;padding:10px 12px}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;text-align:left}th{background:#fafbfc;color:#8a929e;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:12px 17px;border-bottom:1px solid var(--line)}td{padding:13px 17px;border-bottom:1px solid #eef0f3;font-size:13px}tr:last-child td{border-bottom:0}.qid{color:#9099a5;font-variant-numeric:tabular-nums;width:100px}.question{font-weight:550}.status{display:inline-flex;align-items:center;gap:6px;color:var(--green);background:var(--green-bg);padding:4px 8px;border-radius:20px;font-size:11px;font-weight:650}.empty{padding:28px;text-align:center;color:var(--muted);display:none}
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.pages{display:flex;gap:5px}.pages button{border:1px solid var(--line);background:white;border-radius:6px;padding:5px 9px;color:#4b5664;cursor:pointer}.pages button:disabled{opacity:.45;cursor:default}
+.disclaimer{margin-top:18px;padding:11px 13px;border:1px solid #eadfca;background:#fffaf0;border-radius:9px;color:#7b6841;font-size:11px}
+@media(max-width:760px){.shell{padding:17px 14px 40px}.grid{grid-template-columns:1fr 1fr}.total-card{grid-column:1/-1}.activity{grid-template-columns:1fr}.topright .date{display:none}.big{font-size:30px}td,th{padding:11px 10px}.qid{width:70px}.hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><div class="mark">S</div><span>STUDYLOG</span></div><div class="topright"><span class="date" id="today"></span><span class="demo">Special</span></div></header>
+<main>
+<h1>English Tenses Overview</h1><p class="sub">Question practice and progress across all twelve English tenses.</p>
+<section class="grid" aria-label="Summary">
+<article class="card total-card"><div class="metric-label">Total questions solved</div><div class="big">22,000</div><div class="metric-foot"><strong>✓ Complete</strong> · Activity total</div></article>
+<article class="card"><div class="metric-label">Total Points</div><div class="big">110,000</div><div class="metric-foot">Calculated based on +5 points per question</div></article>
+<article class="card"><div class="metric-label">Solved records</div><div class="big">22,000</div><div class="metric-foot">Including the every question.</div></article>
+</section>
+<div class="section-head"><h2>Tense coverage</h2><span>12 grammar topics</span></div>
+<section class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px" id="tenseCoverage"></section>
+<div class="section-head"><h2>Question history</h2><span id="resultCount">Showing 1–10 of 22,000 questions</span></div>
+<div class="toolbar" style="margin-bottom:11px">
+<input id="search" class="search" type="search" placeholder="Search questions…" aria-label="Search questions">
+<select id="topicFilter" class="filter" aria-label="Filter by tense"><option value="all">All tenses</option></select>
+<select id="statusFilter" class="filter" aria-label="Filter status"><option value="all">All questions</option><option value="solved">Solved only</option></select>
+</div>
+<div class="table-wrap">
+<table><thead><tr><th>Question ID</th><th>Question</th><th class="hide-mobile">Tense</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="empty" class="empty">No matching questions found.</div>
+<div class="pagination"><span id="pageInfo">Page 1 of 2200</span><div class="pages"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</div>
+<div class="disclaimer"></div>
+</main></div>
+<script>
+const topics=[
+"Present Simple","Present Continuous","Present Perfect","Present Perfect Continuous",
+"Past Simple","Past Continuous","Past Perfect","Past Perfect Continuous",
+"Future Simple","Future Continuous","Future Perfect","Future Perfect Continuous"
+];
+const people=["Maya","Oliver","Liam","Sophia","Noah","Emma","Ava","Ethan","Isabella","Lucas","Amelia","James","Mia","Henry","Zoe","Leo","Ella","Daniel","Ruby","Grace"];
+const verbs=[
+["work","works","working","worked"],["study","studies","studying","studied"],["live","lives","living","lived"],
+["write","writes","writing","written"],["read","reads","reading","read"],["travel","travels","travelling","travelled"],
+["play","plays","playing","played"],["cook","cooks","cooking","cooked"],["learn","learns","learning","learned"],
+["wait","waits","waiting","waited"],["build","builds","building","built"],["teach","teaches","teaching","taught"]
+];
+const timeWords=[
+["every weekday","usually","often","on Mondays"],
+["right now","at the moment","currently","today"],
+["already","so far","recently","yet"],
+["for two hours","since morning","all day","lately"],
+["yesterday","last week","two days ago","in 2022"],
+["at 8 p.m. yesterday","while it was raining","when I called","all afternoon"],
+["before the meeting","by the time she arrived","already","before that day"],
+["for three hours before noon","since early morning","all evening before the power went out","for months before moving"],
+["tomorrow","next week","soon","later"],
+["at this time tomorrow","at 9 a.m. next Monday","this time next week","when you arrive"],
+["by Friday","by the end of the year","before noon tomorrow","by the time they arrive"],
+["for five hours by noon","for two years by June","all day by 8 p.m.","for a decade by 2030"]
+];
+const prompts=[
+(n,p,v,t)=>`${p} ___ ${v[1]} ${t}. Choose the correct form.`,
+(n,p,v,t)=>`Complete the sentence: ${p} ___ ${v[0]} ${t}.`,
+(n,p,v,t)=>`Which verb form correctly completes: "${p} ___ ${v[0]} ${t}"?`,
+(n,p,v,t)=>`Choose the correct tense: ${p} ___ ${v[0]} ${t}.`,
+(n,p,v,t)=>`Fill in the blank: "${p} ___ ${v[0]} ${t}."`
+];
+const questions=Array.from({length:22000},(_,i)=>{
+ const topicIndex=i%12;
+ const person=people[(i*7)%people.length];
+ const verb=verbs[(i*5)%verbs.length];
+ const time=timeWords[topicIndex][(i*3)%4];
+ const thirdPerson=["Maya","Sophia","Emma","Ava","Isabella","Amelia","Mia","Zoe","Ella","Ruby","Grace"].includes(person);
+ let text;
+ if(topicIndex===0) text=`${person} ___ ${thirdPerson?verb[1]:verb[0]} ${time}. Choose the correct form.`;
+ else if(topicIndex===1) text=`${person} ___ ${verb[2]} ${time}. Choose the correct form.`;
+ else if(topicIndex===2) text=`${person} ___ ${verb[3]} ${time}. Choose the correct form.`;
+ else if(topicIndex===3) text=`${person} ___ ${verb[2]} ${time}. Choose the correct form.`;
+ else if(topicIndex===4) text=`${person} ___ ${verb[3]} ${time}. Choose the correct form.`;
+ else if(topicIndex===5) text=`${person} ___ ${verb[2]} ${time}. Choose the correct form.`;
+ else if(topicIndex===6) text=`${person} ___ ${verb[3]} ${time}. Choose the correct form.`;
+ else if(topicIndex===7) text=`${person} ___ ${verb[2]} ${time}. Choose the correct form.`;
+ else if(topicIndex===8) text=`${person} ___ ${verb[0]} ${time}. Choose the correct form.`;
+ else if(topicIndex===9) text=`${person} ___ ${verb[2]} ${time}. Choose the correct form.`;
+ else if(topicIndex===10) text=`${person} ___ ${verb[3]} ${time}. Choose the correct form.`;
+ else text=`${person} ___ ${verb[2]} ${time}. Choose the correct form.`;
+ const contexts=["at the library","with her classmates","before dinner","during the break","for the school project","in the city centre","at home","after the lesson","on the train","in the garden","at the café","with her family","before the exam","during lunch","for the science fair","near the station","at the office","after practice","on the bus","in the park"];
+ text=text.replace("Choose the correct form.",`(${contexts[(i*11)%contexts.length]}). Choose the correct form.`);
+ return {id:i+1,text,topic:topics[topicIndex],solved:true};
+});
+const coverage=document.getElementById("tenseCoverage");
+topics.forEach((t,i)=>{const count=questions.filter(q=>q.topic===t).length;const el=document.createElement("div");el.innerHTML=`<div style="font-size:12px;color:#697482;margin-bottom:5px">${t}</div><div style="height:5px;background:#edf0f3;border-radius:8px;overflow:hidden"><div style="height:100%;width:100%;background:#7892a8;border-radius:8px"></div></div><div style="font-size:11px;color:#8a929e;margin-top:5px">${count} Questions</div>`;coverage.appendChild(el)});
+const topicFilter=document.getElementById("topicFilter");topics.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;topicFilter.appendChild(o)});
+let page=1;const perPage=10;const rows=document.getElementById("rows"),search=document.getElementById("search"),statusFilter=document.getElementById("statusFilter");
+function render(){
+ const q=search.value.trim().toLowerCase(),topic=topicFilter.value;
+ const filtered=questions.filter(x=>(topic==="all"||x.topic===topic)&&(statusFilter.value==="all"||x.solved)&&(!q||x.text.toLowerCase().includes(q)||String(x.id).includes(q)||x.topic.toLowerCase().includes(q)));
+ const maxPage=Math.max(1,Math.ceil(filtered.length/perPage));page=Math.min(page,maxPage);const start=(page-1)*perPage,slice=filtered.slice(start,start+perPage);
+ rows.innerHTML=slice.map(x=>`<tr><td class="qid">Q-${String(x.id).padStart(4,"0")}</td><td class="question">${x.text.replaceAll("&","&amp;").replaceAll("<","&lt;")}</td><td class="hide-mobile">${x.topic}</td><td><span class="status">✓ Solved</span></td></tr>`).join("");
+ document.getElementById("empty").style.display=filtered.length?"none":"block";document.querySelector("table").style.display=filtered.length?"table":"none";
+ document.getElementById("resultCount").textContent=filtered.length?`Showing ${start+1}–${Math.min(start+perPage,filtered.length)} of ${filtered.length} questions`:"0 questions";
+ document.getElementById("pageInfo").textContent=`Page ${page} of ${maxPage}`;document.getElementById("prev").disabled=page===1;document.getElementById("next").disabled=page===maxPage;
+}
+[search,topicFilter,statusFilter].forEach(el=>el.addEventListener(el===search?"input":"change",()=>{page=1;render()}));
+document.getElementById("prev").addEventListener("click",()=>{page--;render()});document.getElementById("next").addEventListener("click",()=>{page++;render()});
+document.getElementById("today").textContent=new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"}).format(new Date());render();
+</script>
+</body></html>
